@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node scripts/build-public.mjs",
     "start": "node server.mjs",
     "hash-password": "node scripts/hash-password.mjs"
   }
