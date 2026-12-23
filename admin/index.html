@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16233B">
+  <title>Church Mail — World Community Church</title>
+  <link rel="icon" href="/images/wcc.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to mail</a>
+
+  <!-- Initial checking state (prevents auth flash) -->
+  <div id="boot-screen" class="boot-screen" aria-live="polite">
+    <div class="boot-spinner" aria-hidden="true"></div>
+    <p>Opening Church Mail…</p>
+  </div>
+
+  <!-- Admin Sign-In View -->
+  <main id="auth-view" class="auth-view" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/images/logo.png" width="48" height="48" alt="World Community Church logo">
+        <div>
+          <span class="auth-org" translate="no">World Community Church</span>
+          <span class="auth-sub">Tantra Hills</span>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Church Mail</h1>
+      <p class="auth-desc">Sign in to read and send emails for office@worldcommunitychurch.com.</p>
+
+      <div id="auth-config-banner" class="banner banner-warn" role="status" hidden></div>
+      <div id="auth-error" class="banner banner-error" role="alert" tabindex="-1" hidden></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div id="login-email-group" class="form-field">
+          <label for="login-email">Email address</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            spellcheck="false"
+            placeholder="office@worldcommunitychurch.com…"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter password…"
+              required
+            >
+            <button
+              id="toggle-password"
+              type="button"
+              class="icon-btn password-toggle"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-gold btn-block">
+          <span class="btn-label">Sign in</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/" class="auth-back-link">Back to church website</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Authenticated Mailbox App Shell -->
+  <div id="app-view" class="app-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Mailbox navigation">
+      <div class="sidebar-brand">
+        <img src="/images/logo.png" width="36" height="36" alt="World Community Church logo">
+        <div class="sidebar-brand-text">
+          <strong translate="no">World Community</strong>
+          <span>Church Mail</span>
+        </div>
+        <button id="sidebar-close" type="button" class="icon-btn sidebar-close" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <button id="compose-btn" type="button" class="btn btn-gold compose-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span>Compose</span>
+      </button>
+
+      <nav class="folder-nav" aria-label="Folders">
+        <button type="button" class="folder-link is-active" data-folder="inbox" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/>
+          </svg>
+          <span class="folder-label">Inbox</span>
+          <span id="inbox-badge" class="folder-badge" aria-live="polite" hidden>0</span>
+        </button>
+
+        <button type="button" class="folder-link" data-folder="sent">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span class="folder-label">Sent</span>
+          <span id="sent-count" class="folder-meta" aria-live="polite"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-util-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Church website</span>
+        </a>
+
+        <div class="sidebar-user">
+          <span id="user-label" class="user-email" translate="no">office@worldcommunitychurch.com</span>
+          <button id="logout-btn" type="button" class="signout-btn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="mail-workspace">
+      <!-- Message List Pane -->
+      <section id="list-pane" class="list-pane" aria-label="Message list">
+        <div class="list-toolbar">
+          <button id="mobile-menu-btn" type="button" class="icon-btn mobile-only" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <div class="search-field">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              aria-label="Search mail"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search mail…"
+            >
+          </div>
+
+          <button id="refresh-btn" type="button" class="icon-btn" aria-label="Refresh mail" title="Refresh">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+          </button>
+
+          <button id="mobile-compose-btn" type="button" class="icon-btn mobile-compose-btn mobile-only" aria-label="Compose new email" title="Compose">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="list-subheader">
+          <h1 id="folder-heading" class="folder-heading">Inbox</h1>
+          <span id="sync-status" class="sync-status" aria-live="polite"></span>
+        </div>
+
+        <div id="list-error" class="banner banner-error list-banner" role="alert" hidden></div>
+
+        <div id="list-scroll" class="list-scroll">
+          <ul id="message-list" class="message-list" role="list"></ul>
+
+          <div id="list-empty" class="list-empty" hidden></div>
+
+          <div id="list-pagination" class="list-pagination" hidden>
+            <button id="load-more-btn" type="button" class="btn btn-outline-navy btn-sm">Load older emails</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reading Pane -->
+      <section id="detail-pane" class="detail-pane" aria-label="Message content">
+        <div id="detail-empty" class="detail-empty">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <h2>Select an email to read</h2>
+          <p>Choose a message from your list, or write a new email using the church letterhead.</p>
+          <button id="empty-compose-btn" type="button" class="btn btn-gold">Compose email</button>
+        </div>
+
+        <article id="detail-article" class="detail-article" hidden>
+          <div class="detail-topbar">
+            <button id="mobile-back-btn" type="button" class="btn-text mobile-only">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+              <span id="mobile-back-label">Inbox</span>
+            </button>
+
+            <div class="detail-actions">
+              <button id="reply-btn" type="button" class="btn btn-gold btn-sm">Reply</button>
+              <button id="forward-btn" type="button" class="btn btn-outline-navy btn-sm">Forward</button>
+            </div>
+          </div>
+
+          <header class="detail-header">
+            <div class="detail-subject-row">
+              <h2 id="detail-subject" class="detail-subject"></h2>
+              <span id="detail-status-pill" class="pill" hidden></span>
+            </div>
+
+            <dl class="detail-meta">
+              <div class="meta-row">
+                <dt>From</dt>
+                <dd id="detail-from" translate="no"></dd>
+              </div>
+              <div class="meta-row">
+                <dt>To</dt>
+                <dd id="detail-to" translate="no"></dd>
+              </div>
+              <div id="detail-cc-row" class="meta-row" hidden>
+                <dt>Cc</dt>
+                <dd id="detail-cc" translate="no"></dd>
+              </div>
+              <div id="detail-replyto-row" class="meta-row" hidden>
+                <dt>Reply-To</dt>
+                <dd id="detail-replyto" translate="no"></dd>
+              </div>
+              <div class="meta-row">
+                <dt>Date</dt>
+                <dd id="detail-date"></dd>
+              </div>
+            </dl>
+          </header>
+
+          <div id="remote-images-bar" class="images-bar" hidden>
+            <span>Images in this email are hidden for your safety.</span>
+            <button id="load-images-btn" type="button" class="btn btn-outline-navy btn-sm">Show images</button>
+          </div>
+
+          <div id="detail-loading" class="detail-loading" hidden>
+            <div class="boot-spinner" aria-hidden="true"></div>
+            <p>Loading message…</p>
+          </div>
+
+          <div id="detail-error" class="banner banner-error detail-banner" role="alert" hidden></div>
+
+          <div id="detail-body-wrap" class="detail-body-wrap">
+            <pre id="detail-text" class="detail-text" hidden></pre>
+          </div>
+
+          <footer id="detail-attachments" class="attachments-bar" hidden>
+            <h3 class="attachments-heading">Attachments</h3>
+            <ul id="attachments-list" class="attachments-list" role="list"></ul>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Compose Modal Dialog -->
+  <dialog id="compose-dialog" class="modal-dialog compose-dialog" aria-labelledby="compose-title">
+    <form id="compose-form" class="compose-form" novalidate>
+      <header class="modal-header">
+        <h2 id="compose-title">New message</h2>
+        <button id="compose-close-btn" type="button" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </header>
+
+      <div id="compose-dropzone" class="modal-body compose-body">
+        <div id="compose-error" class="banner banner-error" role="alert" tabindex="-1" hidden></div>
+
+        <div class="compose-row">
+          <label for="compose-from">From</label>
+          <div class="compose-control">
+            <select id="compose-from" name="from" translate="no"></select>
+            <input id="compose-from-single" type="text" readonly translate="no" hidden>
+          </div>
+        </div>
+
+        <div class="compose-row">
+          <label for="compose-to">To</label>
+          <div class="compose-control compose-to-line">
+            <input
+              id="compose-to"
+              name="to"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="name@example.com…"
+              required
+            >
+            <button id="toggle-extra-recipients" type="button" class="btn-text btn-text-sm" aria-expanded="false" aria-controls="extra-recipients">
+              Cc / Bcc
+            </button>
+          </div>
+        </div>
+
+        <div id="extra-recipients" class="extra-recipients" hidden>
+          <div class="compose-row">
+            <label for="compose-cc">Cc</label>
+            <div class="compose-control">
+              <input id="compose-cc" name="cc" type="text" autocomplete="off" spellcheck="false" placeholder="Separate multiple emails with commas…">
+            </div>
+          </div>
+          <div class="compose-row">
+            <label for="compose-bcc">Bcc</label>
+            <div class="compose-control">
+              <input id="compose-bcc" name="bcc" type="text" autocomplete="off" spellcheck="false" placeholder="Separate multiple emails with commas…">
+            </div>
+          </div>
+          <div class="compose-row">
+            <label for="compose-replyto">Reply-To</label>
+            <div class="compose-control">
+              <input id="compose-replyto" name="replyTo" type="email" autocomplete="off" spellcheck="false" placeholder="Optional reply email…">
+            </div>
+          </div>
+        </div>
+
+        <div class="compose-row">
+          <label for="compose-subject">Subject</label>
+          <div class="compose-control">
+            <input id="compose-subject" name="subject" type="text" autocomplete="off" placeholder="Subject…" required>
+          </div>
+        </div>
+
+        <!-- Gmail-style formatting toolbar (no HTML required) -->
+        <div class="format-toolbar" role="toolbar" aria-label="Text formatting">
+          <button type="button" class="fmt-btn" data-cmd="bold" aria-label="Bold" title="Bold">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="fmt-btn" data-cmd="italic" aria-label="Italic" title="Italic">
+            <em>I</em>
+          </button>
+          <button type="button" class="fmt-btn" data-cmd="underline" aria-label="Underline" title="Underline">
+            <u>U</u>
+          </button>
+          <span class="fmt-sep" aria-hidden="true"></span>
+          <button type="button" class="fmt-btn" data-cmd="insertUnorderedList" aria-label="Bulleted list" title="Bulleted list">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+              <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button type="button" class="fmt-btn" data-cmd="insertOrderedList" aria-label="Numbered list" title="Numbered list">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/>
+              <path d="M4 6h1v4M3 10h3M3.5 14.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5c0 .7-.5 1.2-1 1.6L3 18h3.5"/>
+            </svg>
+          </button>
+          <button type="button" class="fmt-btn" id="fmt-link-btn" aria-label="Add link" title="Add link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+          <button type="button" class="fmt-btn" data-cmd="removeFormat" aria-label="Clear formatting" title="Clear formatting">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7V4h16v3M9 20h6M12 4l-3 16"/>
+              <line x1="4" y1="20" x2="20" y2="4"/>
+            </svg>
+          </button>
+          <span class="template-note">Church letterhead added automatically</span>
+        </div>
+
+        <!-- Inline link input popover -->
+        <div id="link-bar" class="link-bar" hidden>
+          <label for="link-url-input" class="sr-only">Link URL</label>
+          <input id="link-url-input" type="url" placeholder="https://example.com…" autocomplete="off" spellcheck="false">
+          <button id="link-apply-btn" type="button" class="btn btn-gold btn-sm">Add link</button>
+          <button id="link-cancel-btn" type="button" class="btn-text btn-text-sm">Cancel</button>
+        </div>
+
+        <div class="compose-editor-wrap">
+          <div
+            id="compose-editor"
+            class="compose-editor"
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Message body"
+            data-placeholder="Write your message…"
+          ></div>
+        </div>
+
+        <div id="compose-drop-hint" class="drop-overlay" aria-hidden="true" hidden>
+          <span>Drop files to attach</span>
+        </div>
+
+        <ul id="compose-file-list" class="compose-file-list" role="list" hidden></ul>
+      </div>
+
+      <footer class="modal-footer compose-footer">
+        <div class="compose-tools-left">
+          <input id="compose-files" type="file" multiple hidden>
+          <button id="attach-btn" type="button" class="btn btn-outline-navy btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+            <span>Attach files</span>
+          </button>
+          <button id="preview-btn" type="button" class="btn btn-outline-navy btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Preview</span>
+          </button>
+          <span id="attach-size-note" class="attach-note">Up to 3&nbsp;MB</span>
+        </div>
+
+        <div class="compose-send-group">
+          <button id="compose-discard-btn" type="button" class="btn-text">Discard</button>
+          <button id="compose-send-btn" type="submit" class="btn btn-gold">
+            <span class="btn-label">Send email</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Church Letterhead Preview Modal -->
+  <dialog id="preview-dialog" class="modal-dialog preview-dialog" aria-labelledby="preview-title">
+    <div class="modal-panel preview-panel">
+      <header class="modal-header">
+        <h2 id="preview-title">Email preview</h2>
+        <button id="preview-close-btn" type="button" class="icon-btn" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </header>
+      <div id="preview-body" class="preview-body"></div>
+      <footer class="modal-footer">
+        <span class="attach-note">This is how your email will appear inside the church template.</span>
+        <button id="preview-done-btn" type="button" class="btn btn-gold btn-sm">Back to editing</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Live Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

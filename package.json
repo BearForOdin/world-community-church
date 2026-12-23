@@ -1,0 +1,14 @@
+{
+  "name": "world-community-church",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "World Community Church website with private /admin Resend mailbox",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  }
+}
