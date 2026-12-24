@@ -11,6 +11,7 @@ const state = {
   defaultFrom: DEFAULT_FROM,
   allowedFrom: [DEFAULT_FROM],
   churchSiteUrl: '',
+  emailLogoUrl: '',
   folder: 'inbox',
   inbox: { items: [], hasMore: false, nextCursor: null, loaded: false },
   sent: { items: [], hasMore: false, nextCursor: null, loaded: false },
@@ -371,6 +372,7 @@ function showAppView(sessionData) {
       ? sessionData.allowedFrom
       : [state.defaultFrom];
   state.churchSiteUrl = sessionData.churchSiteUrl || '';
+  state.emailLogoUrl = sessionData.emailLogoUrl || 'https://worldcommunitychurch.netlify.app/images/logo.png';
 
   els.bootScreen.hidden = true;
   els.authView.hidden = true;
@@ -894,7 +896,9 @@ function renderBodyContent(email) {
   removeEmailIframe();
 
   if (hasHtml) {
-    const blocked = !state.showRemoteImages && hasExternalImages(email.html);
+    // Allow church logo automatically inside Sent messages while still blocking external images on Inbox mail.
+    const allowImages = state.showRemoteImages || state.selectedFolder === 'sent';
+    const blocked = !allowImages && hasExternalImages(email.html);
     els.remoteImagesBar.hidden = !blocked;
     els.detailText.hidden = true;
     const iframe = document.createElement('iframe');
@@ -902,7 +906,7 @@ function renderBodyContent(email) {
     iframe.title = 'Email message';
     iframe.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox');
     iframe.setAttribute('referrerpolicy', 'no-referrer');
-    iframe.srcdoc = buildSandboxedEmailHtml(email.html, state.showRemoteImages);
+    iframe.srcdoc = buildSandboxedEmailHtml(email.html, allowImages);
     els.detailBodyWrap.insertBefore(iframe, els.detailText);
   } else {
     els.remoteImagesBar.hidden = true;
@@ -916,13 +920,12 @@ function renderBodyContent(email) {
 function buildChurchPreviewHtml({ innerHtml, subject, fromAddress }) {
   const safeSubject = escapeHtml(subject || 'World Community Church');
   const replyEmail = escapeHtml(extractEmail(fromAddress) || 'office@worldcommunitychurch.com');
-  const logoHtml = state.churchSiteUrl
-    ? `<img src="${escapeHtml(state.churchSiteUrl)}/images/logo.png" width="46" height="46" alt="World Community Church" style="display:block;width:46px;height:46px;border-radius:50%;background:#FFFFFF;padding:3px;">`
-    : `<div style="width:44px;height:44px;border-radius:50%;background:#C89B3C;color:#16233B;font-family:Georgia,serif;font-size:15px;font-weight:bold;line-height:44px;text-align:center;letter-spacing:0.03em;">WCC</div>`;
+  const logoSrc = `${window.location.origin}/images/logo.png`;
+  const logoHtml = `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFFFFF;border-radius:6px;"><tr><td style="padding:5px 8px;"><img src="${escapeHtml(logoSrc)}" width="68" height="46" alt="World Community Church" style="display:block;width:68px;height:46px;border:0;outline:none;text-decoration:none;"></td></tr></table>`;
   const siteLinkHtml = state.churchSiteUrl
     ? ` &nbsp;|&nbsp; <a href="${escapeHtml(state.churchSiteUrl)}" style="color:#16233B;text-decoration:underline;">Website</a>`
     : '';
-  const csp = `default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; font-src data:;`;
+  const csp = `default-src 'none'; style-src 'unsafe-inline'; img-src ${window.location.origin} https: data:; font-src data:;`;
 
   return `<!DOCTYPE html>
 <html lang="en" style="background-color:#FBF9F4;">

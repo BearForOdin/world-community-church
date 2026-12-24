@@ -33,7 +33,8 @@ Copy `.env.example` to `.env` for local runs, or add the same variables in your 
 | `RESEND_API_KEY` | Yes | Resend **Full Access** API key (`re_...`) |
 | `RESEND_FROM_ADDRESS` | Yes | Defaults to `World Community Church <office@worldcommunitychurch.com>` |
 | `RESEND_ALLOWED_FROM` | No | Comma-separated extra sender aliases for the `From` dropdown |
-| `CHURCH_SITE_URL` | No | Public site URL (e.g. `https://worldcommunitychurch.com`) so sent emails include your church logo image & website link |
+| `CHURCH_SITE_URL` | No | Public site URL (e.g. `https://worldcommunitychurch.com`) for the website link in sent email footers |
+| `EMAIL_LOGO_URL` | No | Override URL for the email header logo (defaults to `https://worldcommunitychurch.netlify.app/images/logo.png` so it loads reliably even before custom-domain DNS finishes propagating) |
 | `ADMIN_EMAIL` | Recommended | If set, both email and password are required on `/admin` login (e.g. `office@worldcommunitychurch.com`) |
 | `ADMIN_PASSWORD_HASH` | Yes* | Output of `npm run hash-password` (`scrypt:...`) |
 | `ADMIN_PASSWORD` | Yes* | Plaintext fallback if you skip `ADMIN_PASSWORD_HASH` |
