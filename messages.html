@@ -2,178 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Messages — World Community Church</title>
-<meta name="description" content="Watch or catch up on recent messages from World Community Church, Tantra Hills.">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages | World Community Church</title>
+<meta name="description" content="Watch Sunday services and Morning Dew prayer from World Community Church, Tantra Hills.">
+<link rel="icon" href="images/wcc.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="nav-wrap">
-    <a class="logo" href="index.html">
-      <img src="/images/logo.png" alt="World Community Church logo">
-      <span class="logo-text">World Community<span>Church · Tantra Hills</span></span>
-    </a>
-    <nav class="primary-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li class="has-dropdown">
-          <a href="about.html">About</a>
-          <ul class="dropdown">
-            <li><a href="about.html#story">Who We Are</a></li>
-            <li><a href="about.html#leadership">Leadership</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown">
-          <a href="ministries.html">Ministries</a>
-          <ul class="dropdown">
-            <li><a href="ministries.html#kids">Kids</a></li>
-            <li><a href="ministries.html#students">Students</a></li>
-            <li><a href="ministries.html#groups">Community Groups</a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown">
-          <a href="connect.html">Connect</a>
-          <ul class="dropdown">
-            <li><a href="connect.html#know-jesus">Know Jesus</a></li>
-            <li><a href="connect.html#baptism">Baptism &amp; Membership</a></li>
-            <li><a href="connect.html#serve">Serve</a></li>
-          </ul>
-        </li>
-        <li class="current"><a href="messages.html">Messages</a></li>
-        <li><a href="events.html">Events</a></li>
-      </ul>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-gold" href="give.html">Give</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
+  <a class="brand" href="index.html" aria-label="World Community Church home"><img src="images/logo.png" alt="World Community Church" width="600" height="408"></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Our work</a>
+    <a href="index.html#people">Leadership</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#join">Join us</a>
+    <a href="index.html#visit">Sundays</a>
+    <a href="messages.html" aria-current="page">Messages</a>
+    <a href="give.html">Give</a>
+    <a class="button button-blue" href="index.html#partner">Partner with us</a>
+  </nav>
 </header>
 
-<div class="page-header">
-  <div class="container">
-    <p class="eyebrow">Messages</p>
-    <h1>Watch on demand</h1>
-    <p class="lede">Catch up on a Sunday you missed, or revisit a message that spoke to you.</p>
-  </div>
-</div>
+<main id="main">
+<section class="page-top">
+    <div class="lace" aria-hidden="true"></div>
+    <div class="wrap page-top-copy">
+      <h1>Watch on demand</h1>
+      <p>Catch up on a Sunday you missed, or revisit a message that spoke to you.</p>
+    </div>
+  </section>
 
-<section>
-  <div class="container">
-    <div class="split">
-      <div class="split-media">
-        <div class="media-frame">
-          <a href="https://www.youtube.com/live/pyMRtnx4bAo?si=oPnd7ddF68e4Hp8u" class="media-frame" style="display:block;">
-            <img src="/images/sunday.jpg" alt="Placeholder — thumbnail of the most recent message">
-            <span class="play-btn"><span></span></span>
-          </a>
-        </div>
-      </div>
+  <section class="wrap videos-section">
+    <ul class="videos">
+      <li><a class="video" href="https://www.youtube.com/live/pyMRtnx4bAo">
+        <span class="frame"><img src="images/site/prayer.jpg" width="1264" height="600" alt="A pastor praying with a member of the church"><span class="play"></span></span>
+        <strong>Sunday service</strong> Live from The Love Auditorium</a></li>
+      <li><a class="video" href="https://www.youtube.com/live/emXp78i8Ubw">
+        <span class="frame"><img src="images/site/morning-dew.jpg" width="378" height="350" alt="Morning Dew poster with Rev. Dr. Richard Amponsah"><span class="play"></span></span>
+        <strong>Morning Dew</strong> Prayer, live on YouTube</a></li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <div class="wrap ask-copy">
       <div>
-        <span class="tag">Most recent</span>
-        <h2>Sunday Service</h2>
-        <p>WCC Live on Youtube</p>
-        <!-- <p class="placeholder-note">Placeholder — replace with your latest sermon title, video embed, and summary.</p> -->
+        <h2>See everything we’ve streamed</h2>
+        <p>Past services and prayer times are on our YouTube channel.</p>
+      </div>
+      <div class="actions">
+        <a class="button button-blue" href="https://youtube.com/@communitychurchmorningdew">Open our YouTube channel</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="bg-sand">
-  <div class="container">
-    <p class="eyebrow">Archive</p>
-    <h2>Past messages</h2>
-    <div class="grid grid-3" style="margin-top:36px;">
-      <div class="card">
-        <div class="media-frame">
-          <a href="https://www.youtube.com/live/emXp78i8Ubw?si=XvP-b4JKLxZkU3po" class="media-frame" style="display:block;">
-            <img src="/images/dew.jpg" alt="Placeholder — thumbnail of the most recent message">
-            <span class="play-btn"><span></span></span>
-          </a>
-        </div>
-        <div class="card-body">
-          <h3>Morning Dew</h3>
-          <p>WCC Live on Youtube</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="media-frame">
-          <a href="https://www.youtube.com/live/emXp78i8Ubw?si=XvP-b4JKLxZkU3po" class="media-frame" style="display:block;">
-            <img src="/images/dew.jpg" alt="Placeholder — thumbnail of the most recent message">
-            <span class="play-btn"><span></span></span>
-          </a>
-        </div>
-        <div class="card-body">
-          <h3>Morning Dew</h3>
-          <p>WCC Live on Youtube</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="media-frame">
-          <a href="https://www.youtube.com/live/emXp78i8Ubw?si=XvP-b4JKLxZkU3po" class="media-frame" style="display:block;">
-            <img src="/images/dew.jpg" alt="Placeholder — thumbnail of the most recent message">
-            <span class="play-btn"><span></span></span>
-          </a>
-        </div>
-        <div class="card-body">
-          <h3>Morning Dew</h3>
-          <p>WCC Live on Youtube</p>
-        </div>
-      </div>
-    </div>
-    <!-- <p class="placeholder-note">Placeholder archive — connect to YouTube, Vimeo, or your church management system to pull these in automatically.</p> -->
-  </div>
-</section>
+  </section>
+</main>
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <h4>World Community Church</h4>
-        <p style="max-width:32ch;">A church family in Tantra Hills learning to follow Jesus and love our neighbors well.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="ministries.html">Ministries</a></li>
-          <li><a href="messages.html">Messages</a></li>
-          <li><a href="events.html">Events</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="connect.html#know-jesus">Know Jesus</a></li>
-          <li><a href="connect.html#baptism">Baptism &amp; Membership</a></li>
-          <li><a href="connect.html#serve">Serve</a></li>
-          <li><a href="give.html">Give</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Visit</h4>
-        <ul>
-          <li>Sundays · 9:30AM - 11:30AM</li>
-          <li>[Street address], Tantra Hills, Accra</li>
-          <li><a href="contact.html">Contact us</a></li>
-        </ul>
-      </div>
+  <div class="lace" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div>
+      <img src="images/logo.png" alt="World Community Church" width="600" height="408">
+      <p>The Love Auditorium, Tantra Hills, Accra, Ghana</p>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 World Community Church. Made by <a href="https://selasidzeamesi.netlify.app/">Selasi</a></span>
-      <span>
-        <a href="#">Facebook</a> ·
-        <a href="#">Instagram</a> ·
-        <a href="#">YouTube</a>
-      </span>
+    <nav aria-label="Church">
+      <h2>The church</h2>
+      <a href="about.html">Who we are</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="connect.html">Next steps</a>
+      <a href="messages.html">Messages</a>
+      <a href="events.html">Events</a>
+    </nav>
+    <nav aria-label="Take part">
+      <h2>Take part</h2>
+      <a href="index.html#join">Join on WhatsApp</a>
+      <a href="index.html#visit">Visit on a Sunday</a>
+      <a href="index.html#partner">Partner with us</a>
+      <a href="give.html">Give</a>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <a href="mailto:office@worldcommunitychurch.com">office@worldcommunitychurch.com</a>
+      <a href="tel:+233502800198">0502 800 198</a>
+      <a href="contact.html">Send a message</a>
+      <a href="https://www.facebook.com/Thecommunitychurchgh">Facebook</a>
+      <a href="https://youtube.com/@communitychurchmorningdew">YouTube</a>
     </div>
   </div>
+  <p class="wrap legal">© 2026 World Community Church. Made by <a href="https://selasidzeamesi.netlify.app/">Selasi</a></p>
 </footer>
 
 <script src="js/main.js"></script>
